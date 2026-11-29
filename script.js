@@ -9,24 +9,18 @@ menuTrigger.addEventListener('click', () => {
 
 document.querySelectorAll('.materi-option').forEach((option) => {
   option.addEventListener('click', () => {
-    const dialog = document.getElementById(option.dataset.dialog);
-    if (dialog) dialog.showModal();
-  });
-});
-
-document.querySelectorAll('.materi-dialog').forEach((dialog) => {
-  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
+    const pages = {
+      'pedaran-dialog': 'catetan-pedaran.html',
+      'wayang-dialog': 'catetan-wayang.html',
+    };
+    const destination = pages[option.dataset.dialog];
+    if (destination) window.location.href = destination;
   });
 });
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
-    const openDialog = document.querySelector('.materi-dialog[open]');
-    if (!openDialog) {
-      menuTrigger.setAttribute('aria-expanded', 'false');
-      materiMenu.hidden = true;
-    }
+    menuTrigger.setAttribute('aria-expanded', 'false');
+    materiMenu.hidden = true;
   }
 });
